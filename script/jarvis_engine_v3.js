@@ -18,6 +18,27 @@ export const sendbtn = document.querySelector('#sendBtn')
 const header = document.querySelector("header");
 const textarea = document.querySelector('textarea')
 
+const toggle = document.querySelector('#notisBtn');
+const themeKey = 'jarvisTheme';
+
+let isDark = localStorage.getItem(themeKey) === 'dark';
+
+function toggleTheme() {
+  isDark = !isDark;
+  localStorage.setItem(themeKey, isDark ? 'dark' : 'light');
+
+  if (isDark) {
+    document.body.classList.add('dark');
+    toggle.innerHTML = `<i data-lucide="sun" class="hicon"></i>`;
+  } else {
+    document.body.classList.remove('dark');
+    toggle.innerHTML = `<i data-lucide="moon" class="hicon"></i>`;
+  }
+
+  lucide.createIcons();
+}
+
+
 export function loadStorage() {
   let raw = localStorage.getItem('chats');
   let oldMemory;
@@ -42,6 +63,17 @@ export function loadStorage() {
     return memory;
   }
 
+  if (!Array.isArray(oldMemory.messages)) { // mke message as array
+    oldMemory.message = []
+  }
+
+  if (!oldMemory.userId) { //end=sore usr
+    oldMemory.userId = localStorage.getItem('jarvisToken') || `user-${generateId()}`
+  }
+
+  localStorage.setItem('chats', JSON.stringify(oldMemory));
+  localStorage.setItem('jarvisToken', oldMemory.userId);
+
   return oldMemory;
 }
 
@@ -52,8 +84,39 @@ export function liveStatus(param) {
   sendbtn.disabled = param ? false : true
 }
 
+
+function loadOldChat() {
+  try {
+    const prevChat = loadStorage();
+
+    if (prevChat.messages.length === 0) {
+      showToast('No previous chat found. Starting fresh.')
+      return;
+    }
+
+    prevChat.messages.forEach((chat) => {
+      const sender = chat.role === 'assistant' ? 'Jarvis' : 'You';
+      const time = chat.time ?? new Date().toLocaleTimeString();
+      const content = chat.content ?? '';
+      loadMsg(sender, content, time);
+    });
+
+  } catch (error) {
+    showToast('Error loading previous chat.')
+    logErr('System', error.message)
+    console.error('Error loading previous chat:', error);
+  }
+}
+
+
 // load state //auto
 document.addEventListener('DOMContentLoaded', (e) => {
+  if (isDark) {
+    document.body.classList.add('dark');
+    toggle.innerHTML = `<i data-lucide="sun" class="hicon"></i>`;
+    lucide.createIcons();
+  }
+
   statusElem.style.backgroundColor = 'orange'
   sendbtn.disabled = true
 
@@ -88,10 +151,13 @@ document.addEventListener('DOMContentLoaded', (e) => {
   } catch (error) {
     liveStatus(false)
     logErr('System', error.message)
-    console.log(error)
+    console.log(error, "Error Report: ", error.message,)
   }
 
 });
+
+//theme change
+toggle.addEventListener('click', toggleTheme);
 
 //change state //manual
 sendbtn.addEventListener('click', (e) => {
@@ -101,6 +167,7 @@ sendbtn.addEventListener('click', (e) => {
   if (!text) return
   // user messagge
   createMsg('You', text)
+  textarea.style.height = '21px'
 
   // ai message //hardcoded only
   handlePrompt(text)
@@ -115,34 +182,18 @@ textarea.addEventListener('keydown', (e) => {
     if (!text) return
     // create user messagge
     createMsg('You', text)
+    textarea.style.height = '21px'
 
     // then ai message \hardcoded + dynamic/
     handlePrompt(text)
   }
 })
 
-function loadOldChat() {
-  try {
-    const prevChat = loadStorage();
-
-    if (prevChat.messages.length === 0) {
-      showToast('No previous chat found. Starting fresh.')
-      return;
-    }
-
-    prevChat.messages.forEach((chat) => {
-      const sender = chat.role === 'assistant' ? 'Jarvis' : 'You';
-      const time = chat.time ?? new Date().toLocaleTimeString();
-      const content = chat.content ?? '';
-      loadMsg(sender, content, time);
-    });
-
-  } catch (error) {
-    showToast('Error loading previous chat.')
-    logErr('System', error.message)
-    console.error('Error loading previous chat:', error);
-  }
-}
+//add file
+document.querySelector('#addFileBtn').addEventListener('click', e => {
+  e.preventDefault();
+  showToast('Feature coming soon..');
+});
 
 //control header
 window.visualViewport.addEventListener("resize", () => {
@@ -157,39 +208,3 @@ textarea.addEventListener('input', () => {
   textarea.style.height = textarea.scrollHeight + 'px';
   // form.style.height = form.scrollHeight + 'px';
 })
-
-document.addEventListener('DOMContentLoaded', () => {
-  const toggle = document.querySelector('#notisBtn');
-  const themeKey = 'jarvisTheme';
-
-  let isDark = localStorage.getItem(themeKey) === 'dark';
-
-  if (isDark) {
-    document.body.classList.add('dark');
-    toggle.innerHTML = `<i data-lucide="sun" class="hicon"></i>`;
-    lucide.createIcons();
-  }
-
-  function toggleTheme() {
-    isDark = !isDark;
-    localStorage.setItem(themeKey, isDark ? 'dark' : 'light');
-
-    if (isDark) {
-      document.body.classList.add('dark');
-      toggle.innerHTML = `<i data-lucide="sun" class="hicon"></i>`;
-    } else {
-      document.body.classList.remove('dark');
-      toggle.innerHTML = `<i data-lucide="moon" class="hicon"></i>`;
-    }
-
-    lucide.createIcons();
-  }
-
-  document.querySelector('#addFileBtn')
-    .addEventListener('click', e => {
-      e.preventDefault();
-      showToast('Feature coming soon..');
-    });
-
-  toggle.addEventListener('click', toggleTheme);
-});

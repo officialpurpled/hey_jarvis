@@ -81,7 +81,6 @@ header {
 }
 
 .chatMessages-container {
-  background-color: #f9f9f9;
   margin: 0 10px;
   flex-grow: 1;
 
@@ -314,10 +313,6 @@ body.dark .caution {
   background-color: #202328;
   border-color: #383d45;
   color: #e6e8eb;
-}
-
-body.dark .chatMessages-container {
-  background-color: #17191c;
 }
 
 body.dark .input-container,

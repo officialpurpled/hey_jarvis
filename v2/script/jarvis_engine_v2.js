@@ -55,7 +55,6 @@ document.addEventListener('DOMContentLoaded', (e) => {
     liveStatus(false)
     logErr('System', error.message)
   }
-
 });
 
 //change state //manual
