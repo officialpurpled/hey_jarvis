@@ -17,6 +17,7 @@ export const sendbtn = document.querySelector('#sendBtn')
 
 const header = document.querySelector("header");
 const textarea = document.querySelector('textarea')
+const loadingModal = document.querySelector('.loading-modal');
 
 const toggle = document.querySelector('#notisBtn');
 const themeKey = 'jarvisTheme';
@@ -110,7 +111,7 @@ function loadOldChat() {
 
 
 // load state //auto
-document.addEventListener('DOMContentLoaded', (e) => {
+document.addEventListener('DOMContentLoaded', async () => {
   if (isDark) {
     document.body.classList.add('dark');
     toggle.innerHTML = `<i data-lucide="sun" class="hicon"></i>`;
@@ -121,37 +122,29 @@ document.addEventListener('DOMContentLoaded', (e) => {
   sendbtn.disabled = true
 
   try {
-    fetch(base_uri)
-      .then(res => {
-        if (!res.ok) {
-          showToast('Please try reloading the page');
-          liveStatus(false)
-          return;
-        }
-        return res.json();
-      })
-      .then(data => {
-        if (!data.success) {
-          showToast('Unable to connect to the sever');
-          liveStatus(false)
-          return
-        }
+    const response = await fetch(base_uri);
+    if (!response.ok) {
+      showToast('Please try reloading the page');
+      liveStatus(false);
+      return;
+    }
 
-        requestAnimationFrame(() => {
-          loadOldChat();
-          formatCodeMsg(document.querySelectorAll('.jarvis .message'))
-        })
-        liveStatus(true)
-      })
-      .catch((err) => {
-        logErr('System', "Poor or No internet connection.");
-        liveStatus(false)
-        console.log(err)
-      });
+    const data = await response.json();
+    if (!data.success) {
+      showToast('Unable to connect to the server');
+      liveStatus(false);
+      return;
+    }
+
+    loadOldChat();
+    formatCodeMsg(document.querySelectorAll('.jarvis .message'));
+    liveStatus(true);
   } catch (error) {
-    liveStatus(false)
-    logErr('System', error.message)
-    console.log(error, "Error Report: ", error.message,)
+    logErr('System', 'Poor or no internet connection.');
+    liveStatus(false);
+    console.log(error);
+  } finally {
+    loadingModal.classList.remove('is-loading');
   }
 
 });

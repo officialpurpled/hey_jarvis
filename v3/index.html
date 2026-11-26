@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description"
-    content="Text based Hey Jarvis  v2.0, its the advance and optimized version of the voice based Hey Jarvis v1 and text based v2, now with a new feature of code formatting and syntax highlighting for better readability.">
+    content="Text based Hey Jarvis  v3, its the advance and optimized version of the voice based Hey Jarvis v1 and text based v2, now with a new feature of code formatting and syntax highlighting for better readability.">
   <meta name="author" content="Olalekan Akindeyinde">
   <meta name="developer" content="Purple Dragon Official">
   <meta name="google-site-verification" content="pA9TFiIEd3Nu1QQZAwS_3_cu4FuJP-of2E_Vf_6andY" />
@@ -30,6 +30,10 @@
           Chat with Jarvis AI
           <div class="status"></div>
           <div class="version">v3</div>
+        </div>
+
+        <div class="avatar" id="profile">
+          <img src="../image/avatar.jpg" alt="user-avater">
         </div>
       </div>
 
@@ -136,6 +140,44 @@ what a day
     <div class="caution">
       Jarvis AI can make mistakes. Check important info.
     </div>
+
+    <!-- Modals -->
+    <!-- loading-modal -->
+    <div class="loading-modal modal isLoading>
+      <div class=" modal-content">
+      <span class="loading-spinner"></span>
+      <div class="loading-title">Starting Jarvis</div>
+      <p class="loading-description">Checking connection and restoring your chat...</p>
+    </div>
+  </div>
+
+  <!-- profile-modal -->
+  <div class="profile-modal modal">
+    <span class="close">x</span>
+    <div class="modal-content">
+      <div class="profile-prev"></div>
+      <div class="action-btns">
+        <button class="edit-btn">
+          Edit Profile
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- add new file modal -->
+  <div class="upload-modal modal">
+    <!-- <span class="close">x</span> -->
+    <div class="modal-content">
+      <div class="option" id="upload-img">
+        Upload Photo
+      </div>
+      <div class="option" id="upload-doc">
+        Upload Document
+      </div>
+    </div>
+  </div>
+  </div>
+
   </div>
   <script src="../script/lib/lucide.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/dompurify@2.4.0/dist/purify.min.js"></script>
