@@ -63,8 +63,8 @@ export function loadStorage() {
     return memory;
   }
 
-  if (!Array.isArray(oldMemory.messages)) { // mke message as array
-    oldMemory.message = []
+  if (!Array.isArray(oldMemory.messages)) {
+    oldMemory.messages = Array.isArray(oldMemory.message) ? oldMemory.message : [];
   }
 
   if (!oldMemory.userId) { //end=sore usr
@@ -90,7 +90,7 @@ function loadOldChat() {
     const prevChat = loadStorage();
 
     if (prevChat.messages.length === 0) {
-      showToast('No previous chat found. Starting fresh.')
+      showToast('Welcome Human!, I\'m Jarvis AI')
       return;
     }
 

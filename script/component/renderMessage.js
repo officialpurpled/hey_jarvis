@@ -1,7 +1,7 @@
+import { formatTime } from "../utils/formatter.js"
 import { clearField, autoscroll, addMemory } from "./updateHandler.js"
 
 const chatBox = document.querySelector('.chatMessages-container')
-
 
 function buildHtml(user, text, time) {
   //img component 
@@ -15,7 +15,7 @@ function buildHtml(user, text, time) {
           ${DOMPurify.sanitize(marked.parse(text))}
         </div>
         <div class="time">
-          <i>${time.split(':')[0]}:${time.split(':')[1]} ${(time.split(' ')[1]).toLowerCase()}</i>
+          <i>${formatTime(time)}</i>
         </div>
       </div>
     `
@@ -30,7 +30,7 @@ function buildHtml(user, text, time) {
 
 //error msg
 export function logErr(from, error) {
-  const time = new Date().toLocaleTimeString()
+  // const time = new Date().toLocaleTimeString()
   // const ui1 = `
   //   <div class="system">
   //     <div class="jarvis-avatar-holder">
