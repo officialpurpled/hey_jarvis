@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     liveStatus(false);
     console.log(error);
   } finally {
-    loadingModal.classList.remove('is-loading');
+    loadingModal.classList.remove('isLoading');
   }
 
 });
