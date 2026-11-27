@@ -33,9 +33,9 @@
           <div class="version">v3</div>
         </div>
 
-        <div class="avatar" id="profile">
+        <button class="avatar" id="profile">
           <img src="../image/avatar.jpg" alt="user-avater">
-        </div>
+        </button>
       </div>
 
       <div class="switch" onclick="window.location= '../'">
@@ -154,14 +154,24 @@ what a day
 
   <!-- profile-modal -->
   <div class="profile-modal modal">
-    <span class="close">x</span>
     <div class="modal-content">
-      <div class="profile-prev"></div>
+      <button class="close" type="button">&times;</button>
+      <h2 id="profile-modal-title">Profile photo</h2>
+      <div class="profile-prev">
+        <img id="profile-preview-image" src="../image/avatar.jpg" alt="Profile photo preview">
+      </div>
+      <p class="profile-description" id="profile-modal-description">
+        Choose a photo (JPEG, PNG or AVIF, max of 5 MB)
+      </p>
       <div class="action-btns">
-        <button class="edit-btn">
-          Edit Profile
+        <button class="edit-btn" type="button">
+          Choose photo
+        </button>
+        <button class="reset-btn" type="button">
+          Reset
         </button>
       </div>
+      <input id="profile-file-input" type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/avif" hidden>
     </div>
   </div>
 

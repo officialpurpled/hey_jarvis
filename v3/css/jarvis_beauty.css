@@ -103,11 +103,18 @@ header {
   right: 8px;
   width: 40px;
   height: 40px;
+  margin: 0;
+  padding: 0;
   border-radius: 50%;
   overflow: hidden;
   border: 2px solid #ededed;
   background: #f4f4f4;
   cursor: pointer;
+}
+
+.avatar:focus-visible {
+  outline: 3px solid #7888a3;
+  outline-offset: 3px;
 }
 
 .avatar img {
@@ -120,6 +127,110 @@ header {
 
 .modal {
   display: none;
+}
+
+.profile-modal.is-visible {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: rgba(25, 27, 31, 0.42);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.profile-modal .modal-content {
+  position: relative;
+  width: min(100%, 360px);
+  box-sizing: border-box;
+  padding: 30px 24px 24px;
+  border: 1px solid #e6e7e9;
+  border-radius: 20px;
+  background: #fff;
+  color: #24272c;
+  text-align: center;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.2);
+}
+
+.profile-modal h2 {
+  margin: 0;
+  font: 700 20px/1.3 Arial, sans-serif;
+}
+
+.profile-modal .close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #707780;
+  font: 26px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.profile-prev {
+  width: 116px;
+  height: 116px;
+  margin: 20px auto 14px;
+  overflow: hidden;
+  border: 3px solid #ededed;
+  border-radius: 50%;
+  background: #f4f4f4;
+}
+
+.profile-prev img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-desc {
+  margin: 0;
+  color: #707780;
+  font: 14px/1.5 Arial, sans-serif;
+}
+
+.profile-modal .action-btns {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.profile-modal .action-btns button {
+  width: auto;
+  height: auto;
+  min-height: 42px;
+  margin: 0;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font: 600 14px/1.2 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.profile-modal .edit-btn {
+  background: #24272c;
+  color: #fff;
+}
+
+.profile-modal .reset-btn {
+  background: #f0f1f3;
+  color: #42474f;
+}
+
+.profile-modal .action-btns button:focus-visible,
+.profile-modal .close:focus-visible {
+  outline: 2px solid #7888a3;
+  outline-offset: 2px;
 }
 
 .loading-modal.isLoading {
@@ -177,13 +288,9 @@ header {
   }
 }
 
-#toast {
-  display: none;
-  position: absolute;
-}
-
 .chatMessages-container {
-  margin: 0 10px;
+  margin: 0;
+  padding: 0 10px;
   flex-grow: 1;
 
   overflow-x: scroll;
@@ -364,7 +471,7 @@ button {
   left: 50%;
 
   transform: translateX(-50%) translateY(-12px);
-  z-index: 995;
+  z-index: 2095;
 
   border: 1px solid rgba(0, 0, 0, 0.2);
   box-shadow: 0 3px 5px 0 rgb(0, 0, 0, 0.2);
@@ -434,6 +541,32 @@ body.dark .loading-spinner {
 
 body.dark .loading-description {
   color: #a0a6af;
+}
+
+body.dark .profile-modal .modal-content {
+  border-color: #3b414b;
+  background: #202328;
+  color: #e6e8eb;
+}
+
+body.dark .profile-prev {
+  border-color: #3b414b;
+  background: #2b3038;
+}
+
+body.dark .profile-description,
+body.dark .profile-modal .close {
+  color: #a0a6af;
+}
+
+body.dark .profile-modal .edit-btn {
+  background: #e6e8eb;
+  color: #202328;
+}
+
+body.dark .profile-modal .reset-btn {
+  background: #2b3038;
+  color: #e6e8eb;
 }
 
 body.dark .switch,

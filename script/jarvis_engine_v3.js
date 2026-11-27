@@ -3,6 +3,7 @@ import { createMsg, formatCodeMsg, loadMsg, logErr } from './component/renderMes
 import { handlePrompt } from './component/responseHandler.js';
 import { base_uri } from './utils/api.js';
 import generateId from './utils/genId.js';
+import { loadProfileAvatar } from './component/profileHandler.js';
 
 marked.setOptions({
   breaks: true,
@@ -120,6 +121,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   statusElem.style.backgroundColor = 'orange'
   sendbtn.disabled = true
+
+  loadProfileAvatar().catch(error => {
+    console.error('Unable to load saved profile photo:', error);
+    showToast('Unable to load the saved profile photo.');
+  });
 
   try {
     const response = await fetch(base_uri);
