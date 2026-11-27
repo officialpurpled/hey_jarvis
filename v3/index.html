@@ -10,6 +10,15 @@
   <meta name="developer" content="Purple Dragon Official">
   <meta name="google-site-verification" content="pA9TFiIEd3Nu1QQZAwS_3_cu4FuJP-of2E_Vf_6andY" />
   <title>Hey Jarvis v3</title>
+  <script> //To Fix Theme switch delay on load
+    try {
+      if (localStorage.getItem('jarvisTheme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (error) {
+      console.error('Unable to read saved theme:', error);
+    }
+  </script>
   <link rel="icon" href="../image/jarvis-bk.png" type="image/x-icon">
   <link rel="shortcut" href="../image/jarvis-bk.png" type="image/x-icon">
   <link rel="stylesheet" href="./css/jarvis_beauty.css">

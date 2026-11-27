@@ -510,103 +510,103 @@ button {
 }
 
 /* Dark Mode Theme */
-body.dark {
+html.dark body {
   background-color: #17191c;
   color: #e6e8eb;
   transition: background-color 0.3s, color 0.3s;
 }
 
-body.dark header,
-body.dark .chatInput,
-body.dark .caution {
+html.dark body header,
+html.dark body .chatInput,
+html.dark body .caution {
   background-color: #202328;
   border-color: #383d45;
   color: #e6e8eb;
 }
 
-body.dark header {
+html.dark body header {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
 
-body.dark .loading-modal .modal-content {
+html.dark body .loading-modal .modal-content {
   border-color: #3b414b;
   background: #202328;
   color: #e6e8eb;
 }
 
-body.dark .loading-spinner {
+html.dark body .loading-spinner {
   border-color: #3b414b;
   border-top-color: #e6e8eb;
 }
 
-body.dark .loading-description {
+html.dark body .loading-description {
   color: #a0a6af;
 }
 
-body.dark .profile-modal .modal-content {
+html.dark body .profile-modal .modal-content {
   border-color: #3b414b;
   background: #202328;
   color: #e6e8eb;
 }
 
-body.dark .profile-prev {
+html.dark body .profile-prev {
   border-color: #3b414b;
   background: #2b3038;
 }
 
-body.dark .profile-description,
-body.dark .profile-modal .close {
+html.dark body .profile-description,
+html.dark body .profile-modal .close {
   color: #a0a6af;
 }
 
-body.dark .profile-modal .edit-btn {
+html.dark body .profile-modal .edit-btn {
   background: #e6e8eb;
   color: #202328;
 }
 
-body.dark .profile-modal .reset-btn {
+html.dark body .profile-modal .reset-btn {
   background: #2b3038;
   color: #e6e8eb;
 }
 
-body.dark .switch,
-body.dark .nav-back,
-body.dark .avatar {
+html.dark body .switch,
+html.dark body .nav-back,
+html.dark body .avatar {
   background-color: #2b3038;
   color: #e6e8eb;
   border-color: #3b414b;
 }
 
-body.dark .switch:hover,
-body.dark .nav-back:hover {
+html.dark body .switch:hover,
+html.dark body .nav-back:hover {
   background-color: #353b45;
 }
 
-body.dark .input-container,
-body.dark .user .message,
-body.dark .addFileBtn {
+html.dark body .input-container,
+html.dark body .user .message,
+html.dark body .addFileBtn {
   background-color: #2b3038;
   color: #e6e8eb;
 }
 
-body.dark textarea {
+html.dark body textarea {
   color: #e6e8eb;
 }
 
-body.dark textarea::placeholder {
+html.dark body textarea::placeholder {
   color: #a0a6af;
 }
 
-body.dark .sendBtn {
+html.dark body .sendBtn {
   background-color: #e6e8eb;
   color: #202328;
 }
 
-body.dark .version,
-body.dark .time {
+html.dark body .version,
+html.dark body .time {
   color: #a0a6af;
 }
 
-body.dark .chatInput {
+html.dark body .chatInput {
   box-shadow: 2px 2px 15px 1px rgba(0, 0, 0, 0.35);
 }

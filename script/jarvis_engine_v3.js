@@ -31,9 +31,11 @@ function toggleTheme() {
 
   if (isDark) {
     document.body.classList.add('dark');
+    document.documentElement.classList.add('dark');
     toggle.innerHTML = `<i data-lucide="sun" class="hicon"></i>`;
   } else {
     document.body.classList.remove('dark');
+    document.documentElement.classList.remove('dark');
     toggle.innerHTML = `<i data-lucide="moon" class="hicon"></i>`;
   }
 
@@ -115,6 +117,7 @@ function loadOldChat() {
 document.addEventListener('DOMContentLoaded', async () => {
   if (isDark) {
     document.body.classList.add('dark');
+    document.documentElement.classList.add('dark');
     toggle.innerHTML = `<i data-lucide="sun" class="hicon"></i>`;
     lucide.createIcons();
   }
