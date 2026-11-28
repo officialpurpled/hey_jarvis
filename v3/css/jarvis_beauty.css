@@ -291,9 +291,11 @@ header {
 .chatMessages-container {
   margin: 0;
   padding: 0 10px;
-  flex-grow: 1;
+  flex: 1 1 auto;
+  min-height: 0;
 
-  overflow-x: scroll;
+  overflow-x: hidden;
+  overflow-y: auto;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-scrollbar-width: none;
@@ -354,7 +356,7 @@ header {
 
 .user .message {
   background-color: #ededed;
-  max-width: 300px;
+  max-width: min(45%, 400px);
 }
 
 .jarvis .message {
