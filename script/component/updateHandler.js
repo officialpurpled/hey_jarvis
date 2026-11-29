@@ -10,7 +10,7 @@ const MAX_MEMORY_ENTRIES = 50;
 export function autoscroll() {
   if (!isActive) {
     liveStatus(true)
-    console.log('auto wake system')
+    // console.log('auto wake system')
   } else {
     thepage.scrollTop = thepage.scrollHeight
   }

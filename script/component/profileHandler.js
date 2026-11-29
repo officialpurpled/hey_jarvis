@@ -1,3 +1,5 @@
+import { showToast } from "./updateHandler.js";
+
 const profileButton = document.querySelector('#profile');
 const profileModal = document.querySelector('.profile-modal');
 const profileAvatar = profileButton.querySelector('img');
@@ -92,8 +94,7 @@ function closeProfileModal() {
   profileButton.focus();
 }
 
-
-// Events Linsteners p
+// Events Linsteners
 // open close
 profileButton.addEventListener('click', openProfileModal);
 profileModal.querySelector('.close').addEventListener('click', closeProfileModal);

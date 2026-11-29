@@ -4,6 +4,7 @@ import { handlePrompt } from './component/responseHandler.js';
 import { base_uri } from './utils/api.js';
 import generateId from './utils/genId.js';
 import { loadProfileAvatar } from './component/profileHandler.js';
+import noticeHandler from './component/noticeHandler.js';
 
 marked.setOptions({
   breaks: true,
@@ -42,7 +43,6 @@ function toggleTheme() {
   lucide.createIcons();
 }
 
-
 export function loadStorage() {
   let raw = localStorage.getItem('chats');
   let oldMemory;
@@ -80,7 +80,6 @@ export function loadStorage() {
 
   return oldMemory;
 }
-
 
 export function liveStatus(param) {
   isActive = param
@@ -148,6 +147,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadOldChat();
     formatCodeMsg(document.querySelectorAll('.jarvis .message'));
     liveStatus(true);
+
+    setTimeout(() => {
+      noticeHandler(isActive)
+    }, 3000)
+
   } catch (error) {
     logErr('System', 'Poor or no internet connection.');
     liveStatus(false);
@@ -155,7 +159,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   } finally {
     loadingModal.classList.remove('isLoading');
   }
-
 });
 
 //theme change
@@ -184,7 +187,7 @@ textarea.addEventListener('keydown', (e) => {
     if (!text) return
     // create user messagge
     createMsg('You', text)
-    textarea.style.height = '21px'
+    textarea.style.height = '30px'
 
     // then ai message \hardcoded + dynamic/
     handlePrompt(text)
