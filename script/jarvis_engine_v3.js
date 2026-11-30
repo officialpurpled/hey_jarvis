@@ -187,7 +187,7 @@ textarea.addEventListener('keydown', (e) => {
     if (!text) return
     // create user messagge
     createMsg('You', text)
-    textarea.style.height = '30px'
+    textarea.style.height = '26px'
 
     // then ai message \hardcoded + dynamic/
     handlePrompt(text)
