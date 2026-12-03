@@ -5,9 +5,9 @@ const chatBox = document.querySelector('.chatMessages-container')
 
 function buildHtml(user, text, time) {
   //img component 
-  const img = `
-      <img src="../image/${user ? 'avatar.png' : 'jarvis-bk.png'}" alt="icons" class="c-avatar"}">
-    `
+  // const img = `
+  //     <img src="../image/${user ? 'avatar.png' : 'jarvis-bk.png'}" alt="icons" class="c-avatar"}">
+  //   `
   //message component 
   const body = `
       <div class="message">
@@ -21,9 +21,9 @@ function buildHtml(user, text, time) {
     `
   return `
     <div class="${user ? 'user' : 'jarvis'}">
-      ${user ? '' : img}
+     
       ${body}
-      ${user ? img : ''}
+    
     </div>
   `
 }
@@ -215,6 +215,23 @@ export function createMsg(from, text) {
     formatCodeMsg(document.querySelectorAll('.jarvis .message'))
     autoscroll();
   })
+}
+
+export function addTypingModal() {
+  const skeleton = `
+      <div class="typing-chat">
+        <div class="content">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div > 
+    `
+  chatBox.innerHTML += skeleton
+}
+
+export function removeTypingModal() {
+  document.querySelector('.typing-chat').remove()
 }
 
 //Adds Old Message

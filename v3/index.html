@@ -48,7 +48,7 @@
         </button>
       </div>
 
-      <div class="switch" onclick="window.location= '../'">
+      <div class="switch" onclick="showToast('Feature coming..')">
         <i data-lucide="audio-lines" class="hicon"></i>
       </div>
 
@@ -133,24 +133,29 @@
     </div>
 
     <!--input field-->
-    <div class="chatInput formWrap">
-      <button class="addFileBtn" id="addFileBtn">
-        <i data-lucide="plus" class="lucideAdd"></i>
-      </button>
+    <div class="bottom-section">
 
-      <div class="input-container">
-        <textarea name="prompt-field" id="prompt-field" placeholder="Ask anything..."></textarea>
-
-        <button id="sendBtn" class="sendBtn">
-          <i data-lucide="mail" class="lucideSend"></i>
+      <div class="chatInput formWrap">
+        <button class="addFileBtn" id="addFileBtn">
+          <i data-lucide="plus" class="lucideAdd"></i>
         </button>
+
+        <div class="input-container">
+          <textarea name="prompt-field" id="prompt-field" placeholder="Ask anything..."></textarea>
+
+          <i data-lucide="mic" class="lucideMic"></i>
+
+          <button id="sendBtn" class="sendBtn">
+            <i data-lucide="send" class="lucideSend"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="caution">
+        Jarvis AI can make mistakes. Check important info.
       </div>
     </div>
-
-    <!-- Bottom -->
-    <!-- <div class="caution">
-      Jarvis AI can make mistakes. Check important info.
-    </div> -->
 
     <!-- Modals -->
     <!-- loading-modal -->
