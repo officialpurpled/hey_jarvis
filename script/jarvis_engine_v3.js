@@ -17,7 +17,6 @@ export let isActive = false
 
 export const sendbtn = document.querySelector('#sendBtn')
 
-const header = document.querySelector("header");
 const textarea = document.querySelector('textarea')
 const loadingModal = document.querySelector('.loading-modal');
 
@@ -200,10 +199,60 @@ document.querySelector('#addFileBtn').addEventListener('click', e => {
   showToast('Feature coming soon..');
 });
 
-//control header
-window.visualViewport.addEventListener("resize", () => {
-  header.style.top = "1px";
+// Keep the app shell inside the visible viewport when the on-screen keyboard opens.
+const app = document.querySelector('.app');
+const visualViewport = window.visualViewport;
+let stopViewportSync;
+
+function startViewportSync() {
+  if (stopViewportSync) return;
+
+  let frame = null;
+  const updateViewport = () => {
+    if (frame !== null) return;
+
+    frame = window.requestAnimationFrame(() => {
+      frame = null;
+      const height = visualViewport ? visualViewport.height : window.innerHeight;
+      const top = visualViewport ? visualViewport.offsetTop : 0;
+      const heightValue = `${Math.round(height)}px`;
+      const topValue = `${Math.round(top)}px`;
+
+      if (app.style.getPropertyValue('--app-viewport-height') !== heightValue) {
+        app.style.setProperty('--app-viewport-height', heightValue);
+      }
+      if (app.style.getPropertyValue('--app-viewport-top') !== topValue) {
+        app.style.setProperty('--app-viewport-top', topValue);
+      }
+    });
+  };
+
+  window.addEventListener('resize', updateViewport);
+  window.addEventListener('orientationchange', updateViewport);
+  if (visualViewport) {
+    visualViewport.addEventListener('resize', updateViewport);
+    visualViewport.addEventListener('scroll', updateViewport);
+  }
+
+  stopViewportSync = () => {
+    if (frame !== null) window.cancelAnimationFrame(frame);
+    window.removeEventListener('resize', updateViewport);
+    window.removeEventListener('orientationchange', updateViewport);
+    if (visualViewport) {
+      visualViewport.removeEventListener('resize', updateViewport);
+      visualViewport.removeEventListener('scroll', updateViewport);
+    }
+    stopViewportSync = null;
+  };
+
+  updateViewport();
+}
+
+window.addEventListener('pagehide', () => {
+  if (stopViewportSync) stopViewportSync();
 });
+window.addEventListener('pageshow', startViewportSync);
+startViewportSync();
 
 // control textarea height
 textarea.addEventListener('input', () => {

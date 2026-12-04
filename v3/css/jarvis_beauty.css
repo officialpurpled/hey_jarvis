@@ -1,24 +1,38 @@
 body {
   margin: 0;
   padding: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
   /* background-color: #fbf9f9; */
 }
 
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
 .app {
-  position: relative;
+  position: fixed;
+  top: var(--app-viewport-top, 0px);
+  right: 0;
+  left: 0;
+  width: 100%;
   max-width: 900px;
+  height: 100vh;
+  height: 100dvh;
+  height: var(--app-viewport-height, 100vh);
+  box-sizing: border-box;
   margin-left: auto;
   margin-right: auto;
 
   display: flex;
   flex-direction: column;
-
-  height: 100vh;
 }
 
 header {
-  position: fixed;
-  top: 0;
+  position: relative;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -31,7 +45,6 @@ header {
   border-bottom-right-radius: 16px;
   z-index: 995;
   background-color: white;
-  position: relative;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.035);
 }
 
@@ -379,6 +392,7 @@ header {
 
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-scrollbar-width: none;
