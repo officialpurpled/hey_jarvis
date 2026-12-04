@@ -4,12 +4,12 @@ function noticeHandler(isActive) {
 
   if (!modal) return;
 
-  const alreadyOpen = localStorage.getItem('notice-open') === 'opened'
+  const alreadyOpen = localStorage.getItem('noticeOpen') === 'opened'
 
   if (isActive) {
     if (!alreadyOpen) {
       modal.style.display = 'flex'
-      localStorage.setItem('notice-open', 'opened')
+      localStorage.setItem('noticeOpen', 'opened')
     }
   } else {
     modal.style.display = 'none'
