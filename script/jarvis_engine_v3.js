@@ -1,9 +1,11 @@
 import { statusElem, inputField, showToast, clearField } from './component/updateHandler.js';
-import { createMsg, formatCodeMsg, loadMsg, logErr } from './component/renderMessage.js';
-import { handlePrompt } from './component/responseHandler.js';
+import { createMsg, loadMsg, logErr } from './component/renderMessage.js';
+import { formatCodeMsg } from './utils/codeBlockFormatter.js';
+import { handlePrompt } from './component/promptHandler.js';
 import { base_uri } from './utils/api.js';
 import generateId from './utils/genId.js';
 import { loadProfileAvatar } from './component/profileHandler.js';
+import './component/chatListHandler.js';
 import noticeHandler from './component/noticeHandler.js';
 
 marked.setOptions({
@@ -20,12 +22,13 @@ export const sendbtn = document.querySelector('#sendBtn')
 const textarea = document.querySelector('textarea')
 const loadingModal = document.querySelector('.loading-modal');
 
-const toggle = document.querySelector('#notisBtn');
+const toggle = document.querySelector('#themeBtn');
 const themeKey = 'jarvisTheme';
 
 let isDark = localStorage.getItem(themeKey) === 'dark';
 
 function toggleTheme() {
+  if (!toggle) return;
   isDark = !isDark;
   localStorage.setItem(themeKey, isDark ? 'dark' : 'light');
 

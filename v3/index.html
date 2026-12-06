@@ -33,9 +33,10 @@
   <div class="app">
     <!-- the header sec -->
     <header>
-      <div id="notisBtn" class="nav-back">
-        <i data-lucide="moon" class="hicon"></i>
-      </div>
+      <button type="button" class="switch" id="menuBtn" aria-label="Open menu" aria-controls="side-panel"
+        aria-expanded="false">
+        <i data-lucide="list-minus" class="hicon"></i>
+      </button>
 
       <div class="profile">
         <div class="title">
@@ -44,22 +45,53 @@
           <div class="version">v3</div>
         </div>
 
-        <button class="avatar" id="profile">
-          <img src="../image/avatar-xmas.png" alt="user-avater">
+        <button type="button" id="supportBtn" class="supportBtn" aria-label="Open support">
+          <i data-lucide="headset" class="hicon"></i>
         </button>
+
       </div>
 
-      <div class="switch" onclick="showToast('Feature coming..')">
-        <i data-lucide="audio-lines" class="hicon"></i>
-      </div>
-
+      <button type="button" id="themeBtn" class="themeBtn nav-back" aria-label="Switch theme">
+        <i data-lucide="moon" class="hicon"></i>
+      </button>
     </header>
 
+    <!-- the panel section -->
+    <aside id="side-panel">
+      <div class="content">
+        <div class="top">
+          <div class="header-brand">
+            <h2>Jarvis AI</h2>
+            <button type="button" class="close" id="side-panel-close" aria-label="Close menu">&times;</button>
+          </div>
+          <div class="user-card">
+            <div class="thumbnail">
+              <img id="side-profile-avatar" src="../image/avatar-xmas.png" alt="Profile photo">
+            </div>
+            <div class="username" id="side-profile-name">Jarvis User</div>
+            <button type="button" class="edit-profile" id="edit-profile-btn">Edit Profile</button>
+          </div>
+        </div>
+        <button type="button" class="new-chat-btn" id="new-chat-btn">
+          <i data-lucide="square-pen"></i>
+          <span>New chat</span>
+        </button>
+        <div class="chat-list-container">
+          <h3 class="chat-list-title">
+            Recent Chat
+            <i data-lucide="chevron-right"></i>
+          </h3>
+          <div class="chat-list-content" id="chat-list-content">
+            No saved chat found
+          </div>
+        </div>
+      </div>
+    </aside>
     <div id="feedback"></div>
 
     <!-- chat message box -->
     <div class="chatMessages-container" id="chat-UI">
-      <div class="startMsg">
+      <div class="startMsg isNew">
         Start of new chat with Jarvis
         <span class="start" data-lucide="message-square-dashed"></span>
       </div>
@@ -175,6 +207,7 @@
         <button class="close" type="button">&times;</button>
         <div class="notice-release">
           <h2>What's New</h2>
+          <h4>Rollout: 15th January, 2027</h4>
           <ul class="notice-list">
             <li>
               <strong>Christmas theme</strong>
@@ -185,20 +218,6 @@
               <p>The composer stays clear of the conversation, and a typing indicator appears while Jarvis prepares a
                 reply.</p>
             </li>
-            <li>
-              <strong>Installable app support for Android, iOS, and desktop</strong>
-              <p>Open your browser's menu and choose "Install app" or "Add to Home Screen." On iPhone or iPad, use
-                Safari's Share menu and select "Add to Home Screen."</p>
-            </li>
-            <li>
-              <strong>User avatar support</strong>
-              <p>Select your profile photo, choose "Choose photo," and pick an image from your device. Images must be
-                under 5 MB.</p>
-            </li>
-            <li>
-              <strong>Dark and light theme switching</strong>
-              <p>Select the moon or sun icon in the top-left corner to switch themes.</p>
-            </li>
           </ul>
         </div>
         <p>More improvements on the way...</p>
@@ -206,7 +225,7 @@
     </div>
 
     <!-- profile-modal -->
-    <div class="profile-modal modal">
+    <!-- <div class="profile-modal modal">
       <div class="modal-content">
         <button class="close" type="button">&times;</button>
         <h2 id="profile-modal-title">Profile photo</h2>
@@ -226,12 +245,41 @@
         </div>
         <input id="profile-file-input" type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/avif" hidden>
       </div>
+    </div> -->
+    <div class="profile-modal modal">
+      <div class="modal-content">
+        <button class="close" type="button">&times;</button>
+        <h2 id="profile-modal-title">Edit Profile</h2>
+        <div class="avatar-section">
+          <button type="button" class="profile" id="profile-avatar-button" aria-label="Choose profile photo">
+            <img id="profile-preview-image" src="../image/avatar.jpg" alt="Profile photo preview">
+          </button>
+          <p class="profile-description" id="profile-modal-description">
+            Choose a photo (JPEG, PNG or AVIF, max of 5 MB)
+          </p>
+
+          <input id="profile-file-input" type="file" accept="image/jpeg,image/png,image/gif,image/webp,image/avif"
+            hidden>
+        </div>
+
+        <div class="info-section">
+          <label for="profile-name-input">Display name</label>
+          <input id="profile-name-input" type="text" class="username-prev" maxlength="40" value="Jarvis User"
+            autocomplete="name">
+        </div>
+
+        <div class="action-btns">
+          <button class="edit-btn" type="button" id="save-profile-btn">
+            Save Changes
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- add new file modal -->
-    <div class="upload-modal modal">
-      <!-- <span class="close">x</span> -->
+    <div class="upload-modal modal mini-modal">
       <div class="modal-content">
+        <span class="close">&times;</span>
         <div class="option" id="upload-img">
           Upload Photo
         </div>
@@ -245,13 +293,13 @@
   <script src="../script/lib/lucide.js"></script>
 
   <!-- Production -->
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@2.4.0/dist/purify.min.js"></script>
+  <!-- <script src="https://cdn.jsdelivr.net/npm/dompurify@2.4.0/dist/purify.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script src="https://unpkg.com/@highlightjs/cdn-assets@11.11.1/highlight.min.js"></script>
+  <script src="https://unpkg.com/@highlightjs/cdn-assets@11.11.1/highlight.min.js"></script> -->
   <!-- Developement -->
-  <!-- <script src="../script/lib/purify.min.js"></script>
+  <script src="../script/lib/purify.min.js"></script>
   <script src="../script/lib/marked.min.js"></script>
-  <script src="../script/lib/highlight.min.js"></script> -->
+  <script src="../script/lib/highlight.min.js"></script>
   <script type="module" src="../script/jarvis_engine_v3.js"></script>
 </body>
 
