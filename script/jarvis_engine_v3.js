@@ -3,7 +3,7 @@ import { createMsg, loadMsg, logErr } from './component/renderMessage.js';
 import { formatCodeMsg } from './utils/codeBlockFormatter.js';
 import { handlePrompt } from './component/promptHandler.js';
 import { base_uri } from './utils/api.js';
-import generateId from './utils/genId.js';
+import { genCID, genUID } from './utils/genId.js';
 import { loadProfileAvatar } from './component/profileHandler.js';
 import './component/chatListHandler.js';
 import noticeHandler from './component/noticeHandler.js';
@@ -14,6 +14,8 @@ marked.setOptions({
 });
 
 lucide.createIcons()
+
+let currentChat = {}
 
 export let isActive = false
 
@@ -57,7 +59,7 @@ export function loadStorage() {
 
   if (!oldMemory || typeof oldMemory !== 'object' || Array.isArray(oldMemory)) {
     const savedId = localStorage.getItem('jarvisToken');
-    const uId = savedId ? savedId : `user-${generateId()}`;
+    const uId = savedId ? savedId : `user-${genUID()}`;
 
     const memory = {
       userId: uId,
@@ -74,7 +76,7 @@ export function loadStorage() {
   }
 
   if (!oldMemory.userId) { //end=sore usr
-    oldMemory.userId = localStorage.getItem('jarvisToken') || `user-${generateId()}`
+    oldMemory.userId = localStorage.getItem('jarvisToken') || `user-${genUID()}`;
   }
 
   localStorage.setItem('chats', JSON.stringify(oldMemory));
@@ -82,6 +84,21 @@ export function loadStorage() {
 
   return oldMemory;
 }
+
+export function loadNewStorage() {
+  const oldMemo = JSON.parse(localStorage.getItem('chats'))
+  let memory = {
+    userId: oldMemo.userId,
+    chats: [{
+      chatId: `chat-${genCID()}`,
+      messages: oldMemo.messages
+    }]
+  }
+
+  localStorage.setItem('jai-chats', JSON.stringify(memory))
+}
+
+// loadNewStorage()
 
 export function liveStatus(param) {
   isActive = param
@@ -112,7 +129,6 @@ function loadOldChat() {
     console.error('Error loading previous chat:', error);
   }
 }
-
 
 // load state //auto
 document.addEventListener('DOMContentLoaded', async () => {
@@ -198,6 +214,12 @@ textarea.addEventListener('keydown', (e) => {
 
 //add file
 document.querySelector('#addFileBtn').addEventListener('click', e => {
+  e.preventDefault();
+  showToast('Feature coming soon..');
+});
+
+//use mic
+document.querySelector('#micBtn').addEventListener('click', e => {
   e.preventDefault();
   showToast('Feature coming soon..');
 });

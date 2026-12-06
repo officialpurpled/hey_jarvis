@@ -4,7 +4,7 @@ import { addTypingModal, createMsg, logErr, removeTypingModal } from './renderMe
 import { sendbtn, liveStatus, loadStorage } from '../jarvis_engine_v3.js';
 
 //main handler //dynamic
-export function aiAgent(prompt) { //command or text
+export async function aiAgent(prompt) { //command or text
   statusElem.style.backgroundColor = 'orange'
   sendbtn.disabled = true
 
@@ -13,7 +13,7 @@ export function aiAgent(prompt) { //command or text
   const memory = loadStorage()
 
   try {
-    fetch(api_key, {
+    const res = await fetch(api_key, {
       method: method,
       headers: {
         // 'Authorization': `Bearer ${token}`,
@@ -24,33 +24,27 @@ export function aiAgent(prompt) { //command or text
         memory: memory.messages
       })
     })
-      .then(res => {
-        if (!res.ok) {
-          removeTypingModal()
-          logErr("System", 'There is an annomally within the system. Contact the support team or checkback later')
-          liveStatus(false)
-          sendbtn.disabled = false
-          return;
-        }
-        return res.json();
-      })
-      .then(data => {
-        removeTypingModal()
-        createMsg('Jarvis', data.message);
-        liveStatus(true)
-      })
-      .catch((err) => {
-        removeTypingModal()
-        logErr("System", `Slow or No internet connection.{${err.message}}`)
-        liveStatus(false)
-        sendbtn.disabled = false
-        console.log(err)
-      });
+    if (!res.ok) {
+      removeTypingModal()
+      logErr(
+        "System",
+        'There is an annomally within the system. Contact the support team or checkback later',
+        () => aiAgent(prompt)
+      )
+      liveStatus(false)
+      sendbtn.disabled = false
+      return
+    }
+
+    const data = await res.json()
+    removeTypingModal()
+    createMsg('Jarvis', data.message);
+    liveStatus(true)
   } catch (error) {
     removeTypingModal()
-    logErr("System", error.message)
+    logErr("System", `Slow or No internet connection.{${error.message}}`, () => aiAgent(prompt))
     liveStatus(false)
-    console.log(error)
     sendbtn.disabled = false
+    console.log(error)
   }
 }

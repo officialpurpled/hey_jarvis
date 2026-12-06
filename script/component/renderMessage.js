@@ -3,6 +3,20 @@ import { formatCodeMsg } from "../utils/codeBlockFormatter.js"
 import { clearField, autoscroll, addMemory } from "./updateHandler.js"
 
 const chatBox = document.querySelector('.chatMessages-container')
+const retryActions = new Map()
+let nextRetryId = 0
+
+chatBox.addEventListener('click', event => {
+  const retryButton = event.target.closest('.retryBtn')
+  if (!retryButton) return
+
+  const retry = retryActions.get(retryButton.dataset.retryId)
+  if (!retry) return
+
+  retryActions.delete(retryButton.dataset.retryId)
+  retryButton.closest('.system').remove()
+  retry()
+})
 
 function buildHtml(user, text, time) {
   //img component 
@@ -30,7 +44,7 @@ function buildHtml(user, text, time) {
 }
 
 //error msg
-export function logErr(from, error) {
+export function logErr(from, error, onRetry) {
   // const time = new Date().toLocaleTimeString()
   // const ui1 = `
   //   <div class="system">
@@ -48,15 +62,29 @@ export function logErr(from, error) {
   //     </div>
   //   </div>
   // `
+  let retryButton = ''
+  if (onRetry) {
+    const retryId = String(++nextRetryId)
+    retryActions.set(retryId, onRetry)
+    retryButton = `
+      <button type="button" class="retryBtn" data-retry-id="${retryId}">
+        <i data-lucide="cycle"></i>
+        retry
+      </button>
+    `
+  }
+
   const ui2 = `
     <div class="system">
       ${from}: ${DOMPurify.sanitize(marked.parse(error))}
+      ${retryButton}
     </div>
   `
 
   // build chat
   chatBox.innerHTML += ui2
 
+  if (onRetry) lucide.createIcons()
   autoscroll();
 }
 

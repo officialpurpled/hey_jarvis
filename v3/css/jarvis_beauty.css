@@ -685,6 +685,23 @@ header {
   margin: 5px 0;
 }
 
+.retryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.retryBtn:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
 .jarvis,
 .user {
   display: flex;
